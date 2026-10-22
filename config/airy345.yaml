@@ -1,0 +1,54 @@
+{
+  "/**": {
+    "ros__parameters": {
+      "publish.path_en": true,
+      "publish.map_en": true,
+      "publish.effect_map_en": false,
+      "publish.scan_publish_en": true,
+      "publish.dense_publish_en": false,
+      "publish.scan_bodyframe_pub_en": false,
+      "max_iteration": 4,
+      "common.lid_topic": "/airy_fast_lio/points",
+      "common.imu_topic": "/topic_gv_imu_mid_3d_lidar_0_345",
+      "common.time_sync_en": false,
+      "common.time_offset_lidar_to_imu": 0.0,
+      "filter_size_corner": 0.15,
+      "filter_size_surf": 0.15,
+      "filter_size_map": 0.15,
+      "cube_side_length": 120.0,
+      "mapping.det_range": 40.0,
+      "mapping.fov_degree": 360.0,
+      "mapping.gyr_cov": 0.1,
+      "mapping.acc_cov": 0.1,
+      "mapping.b_gyr_cov": 0.0001,
+      "mapping.b_acc_cov": 0.0001,
+      "mapping.extrinsic_est_en": false,
+      "mapping.extrinsic_T": [
+        0.00422882245037702,
+        0.004257968246826677,
+        -0.0044060492657435465
+      ],
+      "mapping.extrinsic_R": [
+        -0.008549678139165523,
+        -0.9999594246525131,
+        0.0028376138448094404,
+        -0.9999141331958584,
+        0.008577405094628116,
+        0.009907288075865212,
+        -0.009931225447657933,
+        -0.002752666063696558,
+        -0.999946895385275
+      ],
+      "preprocess.blind": 0.15,
+      "preprocess.lidar_type": 4,
+      "preprocess.scan_line": 96,
+      "preprocess.timestamp_unit": 0,
+      "preprocess.scan_rate": 10,
+      "point_filter_num": 2,
+      "feature_extract_enable": false,
+      "runtime_pos_log_enable": false,
+      "pcd_save.pcd_save_en": false,
+      "pcd_save.interval": -1
+    }
+  }
+}

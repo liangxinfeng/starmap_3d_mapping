@@ -1,0 +1,6 @@
+string command
+string payload
+---
+bool accepted
+string job_id
+string message
