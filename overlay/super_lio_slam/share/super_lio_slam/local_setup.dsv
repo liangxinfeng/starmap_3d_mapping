@@ -1,0 +1,4 @@
+source;share/super_lio_slam/environment/ament_prefix_path.sh
+source;share/super_lio_slam/environment/library_path.sh
+source;share/super_lio_slam/environment/path.sh
+source;share/super_lio_slam/environment/pythonpath.sh

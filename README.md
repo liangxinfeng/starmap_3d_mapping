@@ -1,41 +1,27 @@
-# 星图三维建图 · StarMap
+# 云图 · CloudAtlas
 
-ROS 2 功能包：`starmap_3d_mapping`。用于激光惯性三维建图、关键帧回环优化、保存地图后的定位与重定位，带独立桌面测试界面。
+独立的三维激光建图应用，使用宿主机 ROS 2 Jazzy。正式应用 ID 和 ROS 包名均为 `cloud_atlas`。在平台根目录执行 `./robotctl paths cloud_atlas` 查看生效版本。启动请用桌面“云图 · 三维激光建图”或 `./robotctl start cloud_atlas`。
 
-## 能力
+- 版本目录内的 `src` 保存应用源码、上游算法和编译脚本，`install` 保存应用安装结果，`overlay` 保存 RPGO 和 SuperLIO，`python` 和 `deps` 保存私有依赖，`bin` 提供启动与校验脚本。开发时将版本副本放入独立构建区，禁止修改正式版本。
+- 传感器、外参、设备身份和后端参数在 `config/modules/cloud_atlas`。地图与关键帧在 `data/cloud_atlas/maps`。日志、状态和缓存分别在 `runtime/logs/cloud_atlas`、`runtime/state/cloud_atlas`、`runtime/cache/cloud_atlas`。应用不替换导航地图。
+- 行人离开后需持续扫到背景。新地图查看 `map_clean.pcd`。原图、静态图、基础净化图和会话存入同目录的 `original.zst` 与 `index.json`。静态融合不承担避障。
 
-- AIRY 点云与内置 IMU 接入 FAST-LIO2，输出连续里程计与三维点云。
-- 关键帧存储、回环几何验证、位姿图优化及完成建图后的地图去噪。
-- 可选择 Context 或 Plane 定位，默认 Context；保存地图支持再次加载重定位。
-- 三维交互预览、实时点云、手动重定位、显式保存地图和键盘底盘控制。
-- 为配套的 [星途三维导航](https://github.com/liangxinfeng/starpath_3d_navigation) 提供地图与全局定位。
 
-## 构建与启动
+## 多帧精修与恢复
 
-已在 Ubuntu 24.04 / ROS 2 Jazzy 环境验证。将仓库克隆到 `~/ros2_ws/src/starmap_3d_mapping`。
+实时预览与快照仍由 SuperLIO、RPGO 提供。结束时按优化位姿对多帧测量进行校正，清理有穿透证据的动态点，补入地面实测点。补点的强度字段为零。多层空间、斜坡和大回环需另行复核。证据不足会保留基础图。归档失败时请保留 original 目录。
 
-```bash
-source /opt/ros/jazzy/setup.bash
-cd ~/ros2_ws
-colcon build --packages-select starmap_3d_mapping --executor sequential --parallel-workers 1 --cmake-args -DCMAKE_BUILD_TYPE=Release
-source install/setup.bash
-ros2 run starmap_3d_mapping airy_ui.py
-# 无界面建图
-ros2 launch starmap_3d_mapping mapping.launch.py
-# 已有地图定位
-ros2 launch starmap_3d_mapping mapping.launch.py mode:=localization map_path:=/absolute/path/manifest.json
-```
+恢复时保留同一目录下的 map_clean.pcd、index.json 和 original.zst。运行本包的 bin/restore 地图目录 全新输出目录。先核对磁盘余量。快照单独保存。仅恢复本机可信归档。
 
-## 依赖与设备配置
+## 独立键盘驾驶
 
-依赖 PCL、Eigen、OpenMP、NumPy、SciPy、PyQt5 及 `package.xml` 中的 ROS 依赖。硬件接入还依赖原厂机器人 SDK、AIRY 共享内存/IMU 数据、机器人 URDF，以及 `control_center_chassis_guard`。这些设备驱动与模型需单独安装，仓库不包含厂商 SDK。
+本机确认安全后开始建图，再点击键盘驾驶。WS 前后，AD 旋转，QE 横移。松键减速，空格、X 或 Esc 解除驾驶。断开遥控、失焦、轮速异常或其他控制端介入时自动解除。软件控制不能代替实体急停。
+仅适用于已确认的 352 自动充电桩，禁止接着充电线操作。确认前方无障碍，启用键盘并持续按住 W 调用原厂离桩动作。松开或停止键会请求取消，等待原厂反馈，不能保证瞬间停车。原厂离桩速度独立于调速滑块。离桩成功后松开按键，等充电保护解除和停稳，再重新按键驾驶。若失败或未停稳请检查现场，勿强行接管。
 
-包名与产品名称不绑定机器人编号，但当前随附硬件配置仍来自已经验证的 AIRY/S3 设备；配置文件名、传感器标定、速度话题及 SDK 路径保留兼容。换设备必须核对外参、模型、话题和驱动，不能将当前配置视为通用标定。
+### 充电桩按键与重试
 
-## 数据兼容与接口
+仅在自动充电桩上操作，确认前方安全并保持可用的实体急停。点击键盘驾驶，在窗口前台持续单独按 W 直至提示完成，开始约 0.65 秒为按键确认期。松开 W 或方向冲突会中断计时或请求原厂取消。仅在未发起动作或原厂确认已取消、停稳且充电状态正常时保留键盘驾驶。全部松键并等到重新显示“按住 W 离桩”，再按 W 发起新请求。按住原键不会自行重试。取消需要原厂响应，不能保证瞬停。状态异常、急停、失焦、断连或其他控制介入时不继续驾驶。成功离桩后松开所有方向键，待保护解除，再按键驾驶。keyboard.log 中记录离桩阶段、冲突方向和原厂响应码。
 
-沿用 `/airy_fast_lio/` 话题及 `airy_global -> airy_map -> airy_imu` 坐标系。地图继续保存在 `~/ros2_ws/maps/airy_3d/`；已有 `manifest.json`、PCD、关键帧和标定数据无需改名。个人过滤配置与恢复缓存仍读取原目录 `.config/airy_fast_lio_mapping`、`.cache/airy_fast_lio_mapping`，避免丢失已标定模板。
+### 手动驾驶控制权
 
-仅显式保存才生成正式地图；启动定位不新建地图。首次启动需静止初始化，实际运动和精度需现场验证。配套导航通过独立包连接，不替换控制中心原二维导航。
-
-算法细节见 [LOCALIZATION.md](LOCALIZATION.md)，来源与许可见 [UPSTREAM.md](UPSTREAM.md) 和 [LICENSE](LICENSE)。旧版本实现与验证记录见 [历史说明](docs/IMPLEMENTATION_HISTORY.md)，历史段落中的限制以当前源码和配置为准。
+本版只调整独立驾驶的控制权校验。仅在云图仍持有本人有效短租约、持续请求移动且通过安全检查时，协调原厂空闲标志的常规定时刷新。租约超时、其他控制端接管、原厂导航任务、异常标志、急停和失联均阻止继续驾驶。主动停止不为底盘续期。松开按键后等待停稳。冲突未解决前不要反复尝试，不得强行覆盖其他控制端。

@@ -1,0 +1,6 @@
+msg/CloudPose.idl
+msg/CloudPose.msg
+msg/CloudPose2.idl
+msg/CloudPose2.msg
+msg/ObservationCount.idl
+msg/ObservationCount.msg

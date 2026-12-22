@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+umask 077
+source "$(dirname -- "$0")/env.sh"
+cd "$ATLAS_STATE"
+if [ "$1" = check ];then
+    export ATLAS_LIVE=0 ROS_DOMAIN_ID=174 QT_QPA_PLATFORM=offscreen
+    exec /usr/bin/python3 -B "$D/bin/check.py"
+elif [ "$1" = live ] && [ "$ATLAS_LIVE" = 1 ] && [ "$LIO_HOME" = /home/ubuntu/robot_platform/data/cloud_atlas ];then
+    export ROS_DOMAIN_ID=72
+    mkdir -p "$ROS_LOG_DIR" "$LIO_HOME/maps"
+    exec /usr/bin/python3 -Bu "$D/install/lib/cloud_atlas/cockpit.py" >> "$ATLAS_LOGS/desktop.log" 2>&1
+else
+    echo '请使用平台启动器' >&2
+    exit 2
+fi
+

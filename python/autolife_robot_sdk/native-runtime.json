@@ -1,0 +1,45 @@
+{
+  "providers": {
+    "sdk": {
+      "abi_identity": {
+        "abi_major": 2,
+        "abi_minor": 3,
+        "build_number": 0,
+        "build_source": "explicit",
+        "layout_fingerprint": "sha256-canonical-layout-v1:23495dc08ff9ef7bce9a274a50bf7924ba14a7df87e73d50b24674f5dc6aeef4",
+        "package_name": "autolife-sdk",
+        "package_version": "3.0.7+build0",
+        "profile": "linux-x86_64",
+        "release_id": "3.0.7-build0",
+        "schema": "autolife.sdk.abi.identity/1",
+        "source_sha": "cabbc4075257b76cd0c797916ebdf555ed573c00",
+        "target": "linux-x86_64"
+      },
+      "abi_major": 2,
+      "abi_minor": 3,
+      "filename": "libautolife_sdk.so",
+      "layout_fingerprint": "sha256-canonical-layout-v1:23495dc08ff9ef7bce9a274a50bf7924ba14a7df87e73d50b24674f5dc6aeef4",
+      "sha256": "638214529b5f1ac9e0ed356be92f4c3d32d862f66fb1c677ce166a04f36db979"
+    },
+    "shm": {
+      "abi_major": 2,
+      "abi_minor": 3,
+      "filename": "libautolife_shm.so",
+      "required_symbols": [
+        "alshm_catalog_load",
+        "alshm_catalog_describe",
+        "alshm_catalog_count",
+        "alshm_catalog_channel",
+        "alshm_catalog_select",
+        "alshm_catalog_reader_open",
+        "alshm_catalog_publisher_open",
+        "alshm_catalog_close"
+      ],
+      "sha256": "ea8d2928d4ce0347db8e2633cd1ffa47a1831ddf1336f0ab679f61cde055ede6",
+      "wire_major": 1,
+      "wire_minor": 1
+    }
+  },
+  "schema_version": 1,
+  "target": "x86_64-unknown-linux-gnu"
+}

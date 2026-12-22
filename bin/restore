@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+umask 077
+base=$(cd -P -- "$(dirname -- "$0")/.." && pwd)
+if [[ $# -ne 2 ]]; then echo '用法  bin/restore 地图目录 不存在的新目录' >&2; exit 2; fi
+exec /usr/bin/python3 -IB "$base/install/lib/cloud_atlas/atlas_fusion/archive.py" "$1" "$2"

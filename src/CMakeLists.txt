@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+project(cloud_atlas)
+find_package(ament_cmake REQUIRED)
+add_library(cloud_atlas_draw SHARED raster.cpp)
+target_compile_options(cloud_atlas_draw PRIVATE -O3)
+install(TARGETS cloud_atlas_draw LIBRARY DESTINATION lib/${PROJECT_NAME})
+add_library(cloud_atlas_clean SHARED denoise.cpp)
+target_compile_options(cloud_atlas_clean PRIVATE -O3)
+install(TARGETS cloud_atlas_clean LIBRARY DESTINATION lib/${PROJECT_NAME})
+install(FILES denoise.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS bridge.py cockpit.py DESTINATION lib/${PROJECT_NAME})
+install(FILES runtime.py view.py verify_ui.py keyboard.py chassis.py device.py DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY assets DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY atlas_fusion DESTINATION lib/${PROJECT_NAME} FILES_MATCHING PATTERN "*.py")
+ament_package()
+
+

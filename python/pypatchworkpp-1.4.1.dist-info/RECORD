@@ -1,0 +1,15 @@
+pypatchworkpp.cpython-312-x86_64-linux-gnu.so,sha256=nZMFvNLkq4lzITzKdWOJucsLDZ3LqWrDoGHekKbaJzQ,418856
+lib64/libground_seg_cores.a,sha256=tWMvaDomJ6WTYY4zTuTC53vQDfizyUbe7QEmhZBQ8vM,53644
+lib64/libground_seg_common.a,sha256=M9R4sxb-CsZh38dniPyeX0Yuv0DHg0CwvLK2CVT0oe0,50714
+lib64/libground_seg_classic.a,sha256=SWvN0sAM8k-nkLpNsLtzQcJVoRJDvqWurZnjtLrtHOE,44936
+lib64/cmake/patchworkpp/patchworkppTargets-release.cmake,sha256=gifn7I5UA8wtJDSB6_DVeGtVOeLpnaVjqVkh0UTuo-g,2091
+lib64/cmake/patchworkpp/patchworkppTargets.cmake,sha256=fJQHqR6esmu_8BPG5YQ4midcLqN52kfJpSOCRYJHsXM,5744
+lib64/cmake/patchworkpp/patchworkppConfig.cmake,sha256=joOX1oruzTc5EFsqXlmfRCBLFYhvZwH9wvNn4CRNtI8,5743
+lib64/cmake/patchworkpp/patchworkppConfig-release.cmake,sha256=gifn7I5UA8wtJDSB6_DVeGtVOeLpnaVjqVkh0UTuo-g,2091
+include/patchwork/patchwork.h,sha256=9ZPEFL2tZVGwVSPirQIPhEJbJ4WG4hYwV4FzlYHtHEg,3820
+include/patchwork/plane_fit.h,sha256=D4mjUXiqJHu92As2uYPo_UyoWzOLn42IKvmSNbM_x8I,949
+include/patchwork/types.h,sha256=QmX0mEn1mNcxkI1M5a0Fp4Ni_dqFGM1_cSBGFzvzGBY,1333
+include/patchwork/patchworkpp.h,sha256=OAOlzUwQZMcfoJ8ziDaeBMqRLRjNwrj1Knlqa7_DYvg,8958
+pypatchworkpp-1.4.1.dist-info/WHEEL,sha256=5eiJlGZsTsKBNyEQSlWpBSvISY5lNCbnPTuD_0yN2eg,156
+pypatchworkpp-1.4.1.dist-info/METADATA,sha256=4E0lwny_YVZuVPANgkcQjSrIWlIwUcSclk-6qyZzVTo,267
+pypatchworkpp-1.4.1.dist-info/RECORD,,

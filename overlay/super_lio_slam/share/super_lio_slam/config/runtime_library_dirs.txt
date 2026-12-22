@@ -1,0 +1,1 @@
+/home/ubuntu/robot_platform/packages/apps/cloud_atlas/V1.0.0/deps/lib/x86_64-linux-gnu

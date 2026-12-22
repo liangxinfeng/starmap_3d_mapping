@@ -1,0 +1,6 @@
+LIO-SLAM-ROS2 https://github.com/JunJie1213855/LIO-SLAM-ROS2 edeb7b9171649bc4c110bee7c1aff4464279dcea
+ROBIN https://github.com/MIT-SPARK/ROBIN 64f4096d3010dd569eb0061eaab3b6073428ee8d
+pmc https://github.com/MIT-SPARK/pmc 4bbd40ababd8e925c4e1845c509173afe766b443
+xenium https://github.com/mpoeter/xenium 1c449ae953ce2a440b0d16c5ed1181d2754860ab
+ros-jazzy-gtsam 4.2.0-4noble.20260225.055319 SHA256 496ee294ab3d67405bf2786ec3d1cd535703ba7aed1e31a7534a5cf848478435
+Airy SDK local SHM ABI 2.3 from 352. ROS Jazzy / Python 3.12. PyQt5 private runtime.

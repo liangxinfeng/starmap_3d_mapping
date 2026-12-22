@@ -1,0 +1,14 @@
+source;share/rpgo/hook/cmake_prefix_path.ps1
+source;share/rpgo/hook/cmake_prefix_path.dsv
+source;share/rpgo/hook/cmake_prefix_path.sh
+source;share/rpgo/hook/ld_library_path_lib.ps1
+source;share/rpgo/hook/ld_library_path_lib.dsv
+source;share/rpgo/hook/ld_library_path_lib.sh
+source;share/rpgo/hook/pythonpath.ps1
+source;share/rpgo/hook/pythonpath.dsv
+source;share/rpgo/hook/pythonpath.sh
+source;share/rpgo/local_setup.bash
+source;share/rpgo/local_setup.dsv
+source;share/rpgo/local_setup.ps1
+source;share/rpgo/local_setup.sh
+source;share/rpgo/local_setup.zsh

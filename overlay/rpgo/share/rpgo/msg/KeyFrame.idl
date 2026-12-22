@@ -1,0 +1,21 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from rpgo/ros2/msg/KeyFrame.msg
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Pose.idl"
+#include "sensor_msgs/msg/PointCloud2.idl"
+#include "std_msgs/msg/Header.idl"
+
+module rpgo {
+  module msg {
+    struct KeyFrame {
+      std_msgs::msg::Header header;
+
+      uint64 id;
+
+      geometry_msgs::msg::Pose odom_pose;
+
+      sensor_msgs::msg::PointCloud2 cloud;
+    };
+  };
+};

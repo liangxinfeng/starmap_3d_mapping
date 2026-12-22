@@ -1,0 +1,1 @@
+rpgo;rclcpp;std_msgs;std_srvs;geometry_msgs;sensor_msgs;visualization_msgs;nav_msgs;pcl_ros;pcl_conversions;tf2_ros;eigen3;yaml-cpp;rosidl_default_runtime;rclpy;python3-matplotlib

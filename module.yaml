@@ -1,0 +1,18 @@
+id: cloud_atlas
+group: apps
+version: V1.0.4
+api: V1.0.0
+ros_package: cloud_atlas
+source_path: cloud_atlas
+depends:
+- robot_profile
+- chassis_guard
+- ros_runtime
+requires:
+  robot_profile: V1.0.0
+  chassis_guard: V1.0.0
+  ros_runtime: V1.0.0
+changes:
+  summary: 兼容原厂空闲刷新与驾驶控制权交接
+  detail: 区分驾驶归属和导航标志，校验租约期限，停止时不续租。保留急停、断连、离桩和导航保护。建图算法不变。
+

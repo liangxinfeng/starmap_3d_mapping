@@ -1,0 +1,33 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from super_lio_slam/msg/ObservationCount.msg
+// generated code does not contain a copyright notice
+
+#include "std_msgs/msg/Header.idl"
+
+module super_lio_slam {
+  module msg {
+    @verbatim (language="comment", text=
+      "One sample per ESKF increment computation, after assembling the measurement." "\n"
+      "The header stamp is the scan end time; frame_id is the frontend world frame.")
+    struct ObservationCount {
+      std_msgs::msg::Header header;
+
+      @verbatim (language="comment", text=
+        "Monotonic within this frontend instance, starting at 1. Empty scans may leave gaps.")
+      uint64 scan_id;
+
+      @verbatim (language="comment", text=
+        "One-based iteration within this scan; early convergence reduces the sample count.")
+      uint32 iteration;
+
+      @verbatim (language="comment", text=
+        "Number of downsampled scan points supplied to Observe().")
+      uint64 input_points;
+
+      @verbatim (language="comment", text=
+        "Scalar point-to-plane residuals actually accumulated into H^T V^-1 H and H^T V^-1 r." "\n"
+        "This excludes the IMU prior, rejected points and merely successful KNN queries.")
+      uint64 observation_count;
+    };
+  };
+};

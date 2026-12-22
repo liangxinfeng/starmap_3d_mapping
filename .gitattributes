@@ -1,3 +1,2 @@
-* text=auto eol=lf
-*.png binary
-*.npz binary
+# Preserve the exact package bytes verified by test-files.sha256.
+* -text

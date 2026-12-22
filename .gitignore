@@ -1,11 +1,2 @@
-build/
-install/
-log/
-logs/
-__pycache__/
-.pytest_cache/
-*.pyc
-*.bag
-*.db3
-*.mcap
-.env
+/python/PyQt5/Qt5/*
+!/python/PyQt5/Qt5/qsci/
